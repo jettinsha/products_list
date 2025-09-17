@@ -1,0 +1,36 @@
+import 'package:equatable/equatable.dart';
+
+abstract class AuthState extends Equatable {
+  const AuthState();
+
+  @override
+  List<Object> get props => [];
+}
+
+class AuthInitial extends AuthState {}
+
+class AuthLoading extends AuthState {}
+
+class AuthSuccess extends AuthState {
+  final String token;
+  const AuthSuccess(this.token);
+
+  @override
+  List<Object> get props => [token];
+}
+
+class AuthError extends AuthState {
+  final String error;
+  const AuthError(this.error);
+
+  @override
+  List<Object> get props => [error];
+}
+
+class UserVerified extends AuthState {
+  final bool userExists;
+  const UserVerified(this.userExists);
+
+  @override
+  List<Object> get props => [userExists];
+}
